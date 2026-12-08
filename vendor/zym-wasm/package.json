@@ -1,0 +1,11 @@
+{
+  "name": "zym-wasm",
+  "version": "0.0.0-vendored",
+  "private": true,
+  "type": "module",
+  "description": "Vendored browser (--target web) build of the zym-wasm crate",
+  "main": "zym_wasm.js",
+  "module": "zym_wasm.js",
+  "types": "zym_wasm.d.ts",
+  "sideEffects": false
+}

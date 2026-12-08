@@ -1,0 +1,11 @@
+{
+  "source": "../zym/crates/zym-wasm",
+  "target": "wasm32-unknown-unknown",
+  "cargoProfile": "wasm-release",
+  "cargoFeatures": [
+    "calculus"
+  ],
+  "wasmBindgen": "0.2.130",
+  "bytes": 5491416,
+  "builtAt": "2026-12-08T12:35:32.888Z"
+}

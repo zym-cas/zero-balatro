@@ -1,0 +1,758 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ *
+ * Dual-theme design tokens
+ *   neon  — deep-black neon calculation board (#090B12)
+ *   paper — warm-white dot-grid calculation paper (#FAF9F6, indigo ink)
+ * ------------------------------------------------------------------ */
+
+:root,
+[data-theme='neon'] {
+  --bg: #090b12;
+  --bg-2: #0d1120;
+  --panel: #121727;
+  --panel-2: #182036;
+  --panel-3: #1e2740;
+  --line: #26304d;
+  --ink: #e9efff;
+  --ink-dim: #8d97b8;
+  --ink-faint: #5d6584;
+  --c-cyan: #24e6ff;
+  --c-gold: #ffd166;
+  --c-amber: #ff9f1c;
+  --c-violet: #a78bfa;
+  --c-red: #ff5470;
+  --c-green: #3dffa2;
+  --c-blue: #5b8cff;
+  --glow-cyan: 0 0 18px rgba(36, 230, 255, 0.45);
+  --glow-gold: 0 0 22px rgba(255, 209, 102, 0.5);
+  --glow-red: 0 0 18px rgba(255, 84, 112, 0.45);
+  --board-bg:
+    radial-gradient(circle at 18% 0%, rgba(36, 230, 255, 0.14), transparent 42%),
+    radial-gradient(circle at 88% 6%, rgba(255, 159, 28, 0.12), transparent 40%),
+    radial-gradient(circle at 50% 108%, rgba(167, 139, 250, 0.14), transparent 46%),
+    linear-gradient(180deg, #090b12 0%, #0a0d16 55%, #070910 100%);
+  --frame-bg:
+    radial-gradient(circle at 50% 0%, #141b2c 0%, #0a0d15 55%, #06070c 100%);
+  --frame-texture:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 7px);
+  --card-face: linear-gradient(168deg, #1b2440 0%, #121a2e 58%, #0f1526 100%);
+  --card-face-up: linear-gradient(168deg, #23335a 0%, #172340 58%, #121b30 100%);
+  --joker-face: linear-gradient(160deg, #1d2946 0%, #141d33 60%, #101728 100%);
+  --formula-ink: #f4f8ff;
+  --shadow-soft: 0 12px 30px rgba(0, 0, 0, 0.55);
+  --shadow-card: 0 8px 18px rgba(0, 0, 0, 0.5);
+  --chip-bg: rgba(255, 255, 255, 0.06);
+  --grid-dot: rgba(255, 255, 255, 0.045);
+  color-scheme: dark;
+}
+
+[data-theme='paper'] {
+  --bg: #faf9f6;
+  --bg-2: #f3f2ec;
+  --panel: #ffffff;
+  --panel-2: #f7f5ef;
+  --panel-3: #eeece3;
+  --line: #d9d5c7;
+  --ink: #23305c;
+  --ink-dim: #5b6484;
+  --ink-faint: #8d93ab;
+  --c-cyan: #1d7ea8;
+  --c-gold: #b7791f;
+  --c-amber: #c05621;
+  --c-violet: #5a49c4;
+  --c-red: #bf2f4a;
+  --c-green: #1c7f57;
+  --c-blue: #2f4bb5;
+  --glow-cyan: 0 0 0 rgba(0, 0, 0, 0);
+  --glow-gold: 0 0 0 rgba(0, 0, 0, 0);
+  --glow-red: 0 0 0 rgba(0, 0, 0, 0);
+  --board-bg:
+    radial-gradient(circle at 12% -4%, rgba(47, 75, 181, 0.09), transparent 45%),
+    radial-gradient(circle at 92% 4%, rgba(183, 121, 31, 0.1), transparent 42%),
+    linear-gradient(180deg, #fbfaf7 0%, #faf9f6 60%, #f5f3ec 100%);
+  --frame-bg: radial-gradient(circle at 50% 0%, #2a3040 0%, #14181f 60%, #0b0d11 100%);
+  --frame-texture:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 9px);
+  --card-face: linear-gradient(168deg, #ffffff 0%, #fbfaf5 60%, #f4f1e8 100%);
+  --card-face-up: linear-gradient(168deg, #ffffff 0%, #f6f7ff 55%, #eceafc 100%);
+  --joker-face: linear-gradient(160deg, #ffffff 0%, #f8f7f1 62%, #f1eee3 100%);
+  --formula-ink: #1b2547;
+  --shadow-soft: 0 10px 26px rgba(40, 44, 60, 0.14);
+  --shadow-card: 0 6px 14px rgba(40, 44, 60, 0.12);
+  --chip-bg: rgba(35, 48, 92, 0.06);
+  --grid-dot: rgba(35, 48, 92, 0.14);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg2: var(--bg-2);
+  --color-panel: var(--panel);
+  --color-panel2: var(--panel-2);
+  --color-panel3: var(--panel-3);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-dim: var(--ink-dim);
+  --color-faint: var(--ink-faint);
+  --color-cyan: var(--c-cyan);
+  --color-gold: var(--c-gold);
+  --color-amber: var(--c-amber);
+  --color-violet: var(--c-violet);
+  --color-red: var(--c-red);
+  --color-green: var(--c-green);
+  --color-blue: var(--c-blue);
+}
+
+/* ------------------------------------------------------------------ *
+ * Base layout: one locked portrait screen, safe-area aware
+ * ------------------------------------------------------------------ */
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--frame-bg);
+  color: var(--ink);
+  font-family:
+    ui-sans-serif, system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+    'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Desktop: a precise phone-proportion frame on a dark micro-textured board. */
+.stage-shell {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #05060a;
+  background-image:
+    radial-gradient(ellipse at 50% -10%, rgba(80, 120, 220, 0.16), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 9px);
+  padding: 18px;
+}
+
+.phone-frame {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  height: min(100dvh - 24px, 940px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 30px;
+  background: var(--board-bg);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 30px 80px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+@media (max-width: 520px) {
+  .stage-shell {
+    padding: 0;
+  }
+  .phone-frame {
+    max-width: none;
+    height: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+.board {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  touch-action: manipulation;
+  user-select: none;
+}
+
+/* Faint dot grid: the "calculation paper" that shows through both themes.
+   `isolation` + z-index:-1 keeps it behind every child (including the
+   absolutely positioned shop sheet) without touching their positioning. */
+.board {
+  isolation: isolate;
+}
+
+.board::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1.2px);
+  background-size: 14px 14px;
+  opacity: 0.55;
+  z-index: -1;
+}
+
+/* ------------------------------------------------------------------ *
+ * Small shared primitives
+ * ------------------------------------------------------------------ */
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.tap {
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.16s ease,
+    background-color 0.16s ease,
+    border-color 0.16s ease;
+}
+
+.tap:active {
+  transform: scale(0.96);
+}
+
+.hairline {
+  border: 1px solid var(--line);
+}
+
+.mono {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+.neon-title {
+  letter-spacing: 0.08em;
+  text-shadow: var(--glow-cyan);
+}
+
+[data-theme='paper'] .neon-title {
+  text-shadow: none;
+}
+
+/* KaTeX: never let a long fraction blow out a 375px screen. */
+.katex {
+  font-size: 1em;
+  color: var(--formula-ink);
+}
+
+.katex .mord,
+.katex .mbin,
+.katex .mrel,
+.katex .minner {
+  color: inherit;
+}
+
+.formula-fit {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  will-change: transform;
+  transition: transform 0.16s ease;
+}
+
+.formula-fit .katex-display {
+  margin: 0;
+}
+
+.katex-error {
+  color: var(--c-red);
+  font-family: ui-monospace, monospace;
+  font-size: 0.8em;
+}
+
+/* Score ticker */
+.score-tick {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+/* ------------------------------------------------------------------ *
+ * Operator cards (bottom hand)
+ * ------------------------------------------------------------------ */
+
+.op-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card-face);
+  box-shadow: var(--shadow-card);
+  padding: 5px 3px 4px;
+  overflow: hidden;
+  transition:
+    transform 0.14s cubic-bezier(0.2, 0.8, 0.3, 1),
+    box-shadow 0.16s ease,
+    border-color 0.16s ease;
+  will-change: transform;
+}
+
+.op-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), transparent 42%);
+}
+
+.op-card[data-selected='true'] {
+  transform: translateY(-14px);
+  background: var(--card-face-up);
+  border-color: var(--c-cyan);
+  box-shadow: 0 0 0 1px var(--c-cyan), var(--glow-cyan), var(--shadow-card);
+}
+
+.op-card[data-disabled='true'] {
+  opacity: 0.45;
+  filter: saturate(0.5);
+}
+
+.op-card[data-cat='calculus'] {
+  --cat: var(--c-cyan);
+}
+.op-card[data-cat='algebra'] {
+  --cat: var(--c-violet);
+}
+.op-card[data-cat='trig'] {
+  --cat: var(--c-green);
+}
+.op-card[data-cat='oracle'] {
+  --cat: var(--c-gold);
+}
+
+.op-card .cat-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: var(--cat);
+  opacity: 0.9;
+}
+
+.op-card .op-latex {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  overflow: hidden;
+  padding: 0 1px;
+}
+
+.op-card .op-latex .katex {
+  font-size: 0.86rem;
+}
+
+.op-card .op-name {
+  font-size: 9px;
+  line-height: 1.05;
+  color: var(--ink-dim);
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+.op-card .op-stats {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------------ *
+ * Joker slots
+ * ------------------------------------------------------------------ */
+
+.joker-slot {
+  position: relative;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--joker-face);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition:
+    transform 0.14s ease,
+    border-color 0.16s ease,
+    box-shadow 0.2s ease;
+}
+
+.joker-slot[data-empty='true'] {
+  background: transparent;
+  border-style: dashed;
+  opacity: 0.55;
+}
+
+.joker-slot[data-pop='true'] {
+  border-color: var(--c-gold);
+  box-shadow: var(--glow-gold);
+}
+
+.joker-slot .joker-glyph {
+  font-size: 17px;
+  line-height: 1;
+  filter: drop-shadow(0 0 6px rgba(255, 209, 102, 0.35));
+}
+
+[data-theme='paper'] .joker-slot .joker-glyph {
+  filter: none;
+}
+
+.joker-slot .joker-name {
+  font-size: 8px;
+  line-height: 1.05;
+  color: var(--ink-dim);
+  text-align: center;
+  padding: 0 2px;
+  letter-spacing: 0.01em;
+}
+
+/* ------------------------------------------------------------------ *
+ * Buttons
+ * ------------------------------------------------------------------ */
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition:
+    transform 0.1s ease,
+    filter 0.15s ease,
+    box-shadow 0.18s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  transform: none;
+}
+
+.btn-primary {
+  border-color: transparent;
+  background: linear-gradient(135deg, #2be7ff 0%, #48b4ff 52%, #8f7cff 100%);
+  color: #04121c;
+  box-shadow: 0 0 22px rgba(43, 231, 255, 0.4);
+}
+
+[data-theme='paper'] .btn-primary {
+  background: linear-gradient(135deg, #2f4bb5 0%, #4a3fc0 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(47, 75, 181, 0.25);
+}
+
+.btn-gold {
+  border-color: transparent;
+  background: linear-gradient(135deg, #ffd166 0%, #ff9f1c 100%);
+  color: #201202;
+  box-shadow: 0 0 20px rgba(255, 209, 102, 0.35);
+}
+
+/* ------------------------------------------------------------------ *
+ * Badges
+ * ------------------------------------------------------------------ */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  border-radius: 999px;
+  padding: 1px 6px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--line);
+  background: var(--chip-bg);
+  color: var(--ink-dim);
+  white-space: nowrap;
+}
+
+.badge-cyan {
+  color: var(--c-cyan);
+  border-color: color-mix(in oklab, var(--c-cyan) 45%, transparent);
+  background: color-mix(in oklab, var(--c-cyan) 12%, transparent);
+}
+.badge-green {
+  color: var(--c-green);
+  border-color: color-mix(in oklab, var(--c-green) 45%, transparent);
+  background: color-mix(in oklab, var(--c-green) 12%, transparent);
+}
+.badge-gold {
+  color: var(--c-gold);
+  border-color: color-mix(in oklab, var(--c-gold) 45%, transparent);
+  background: color-mix(in oklab, var(--c-gold) 12%, transparent);
+}
+.badge-red {
+  color: var(--c-red);
+  border-color: color-mix(in oklab, var(--c-red) 45%, transparent);
+  background: color-mix(in oklab, var(--c-red) 12%, transparent);
+}
+.badge-violet {
+  color: var(--c-violet);
+  border-color: color-mix(in oklab, var(--c-violet) 45%, transparent);
+  background: color-mix(in oklab, var(--c-violet) 12%, transparent);
+}
+
+/* ------------------------------------------------------------------ *
+ * Animations
+ * ------------------------------------------------------------------ */
+
+@keyframes zb-pop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.22) translateY(-2px);
+  }
+  70% {
+    transform: scale(0.98);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.anim-pop {
+  animation: zb-pop 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+@keyframes zb-shake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  15% {
+    transform: translate3d(-7px, 1px, 0);
+  }
+  30% {
+    transform: translate3d(6px, -2px, 0);
+  }
+  45% {
+    transform: translate3d(-5px, 0, 0);
+  }
+  60% {
+    transform: translate3d(4px, 1px, 0);
+  }
+  80% {
+    transform: translate3d(-2px, 0, 0);
+  }
+}
+
+.anim-shake {
+  animation: zb-shake 0.45s ease-in-out;
+}
+
+@keyframes zb-flash {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes zb-zero-ring {
+  0% {
+    transform: scale(0.2);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+@keyframes zb-fly {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.4) rotate(0deg);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx), var(--dy), 0) scale(var(--sc)) rotate(var(--rot));
+  }
+}
+
+.zero-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 40;
+}
+
+.zero-flash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 236, 168, 0.95), rgba(255, 159, 28, 0.42) 34%, transparent 68%),
+    rgba(255, 209, 102, 0.12);
+  animation: zb-flash 0.9s ease-out forwards;
+}
+
+.zero-ring {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 190px;
+  height: 190px;
+  margin: -95px 0 0 -95px;
+  border-radius: 50%;
+  border: 3px solid #fff2c0;
+  box-shadow: 0 0 40px rgba(255, 209, 102, 0.8);
+  animation: zb-zero-ring 0.85s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+
+.zero-particle {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: linear-gradient(180deg, #fff6d0, #ffb703);
+  animation: zb-fly var(--dur) cubic-bezier(0.15, 0.7, 0.3, 1) forwards;
+}
+
+@keyframes zb-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.anim-rise {
+  animation: zb-rise 0.24s ease-out both;
+}
+
+@keyframes zb-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.anim-pulse-slow {
+  animation: zb-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes zb-shimmer {
+  0% {
+    background-position: -140% 0;
+  }
+  100% {
+    background-position: 240% 0;
+  }
+}
+
+.shimmer {
+  background-image: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.22) 45%,
+    transparent 62%
+  );
+  background-size: 200% 100%;
+  animation: zb-shimmer 2.6s linear infinite;
+}
+
+/* Loading bar for the 5.2 MiB wasm */
+@keyframes zb-load {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.load-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, var(--c-cyan), transparent);
+  animation: zb-load 1.2s ease-in-out infinite;
+}
+
+/* Scrollable shop body inside the locked frame */
+.sheet-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.sheet-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.sheet-scroll::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .anim-pop,
+  .anim-shake,
+  .zero-flash,
+  .zero-ring,
+  .zero-particle,
+  .shimmer,
+  .load-bar::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

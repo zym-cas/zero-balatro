@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.wasm-target/
+coverage/
+*.local
+.DS_Store
+.vite/
+
+# The vendored browser package IS committed (GitHub Actions needs it to build
+# without the private `zym` checkout), but the unoptimised duplicate is not.
+vendor/zym-wasm/zym_wasm_bg.raw.wasm
