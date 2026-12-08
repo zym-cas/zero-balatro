@@ -1,4 +1,4 @@
-import { Coins, Moon, Sun, Volume2, VolumeX, Zap } from 'lucide-react';
+import { CircleHelp, Coins, Moon, Sun, Volume2, VolumeX, Zap } from 'lucide-react';
 import { formatScoreParts } from '../engine/bigScore';
 import { blindFor, blindKind } from '../game/blinds';
 import type { RunState } from '../game/types';
@@ -57,6 +57,15 @@ export function TopBar({ run, ui }: Props) {
             <Coins size={11} className="text-gold" />
             <span className="mono text-[13px] font-extrabold text-gold">${run.money}</span>
           </div>
+          <button
+            type="button"
+            aria-label="游戏规则"
+            data-testid="help-open"
+            onClick={() => gameStore.openHelp()}
+            className="btn h-[28px] w-[28px] rounded-lg border-line bg-panel p-0"
+          >
+            <CircleHelp size={13} />
+          </button>
           <button
             type="button"
             aria-label="切换主题"

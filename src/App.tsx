@@ -1,10 +1,21 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { CalendarDays, Copy, Cpu, Infinity as InfinityIcon, Play, Repeat, Sparkles, TriangleAlert } from 'lucide-react';
+import {
+  CalendarDays,
+  CircleHelp,
+  Copy,
+  Cpu,
+  Infinity as InfinityIcon,
+  Play,
+  Repeat,
+  Sparkles,
+  TriangleAlert,
+} from 'lucide-react';
 import { FormulaStage } from './ui/FormulaStage';
 import { HandBar } from './ui/HandBar';
 import { JokerTray, JokerDetailSheet } from './ui/JokerTray';
 import { ResultModal } from './ui/ResultModal';
+import { HelpSheet } from './ui/HelpSheet';
 import { ShopSheet } from './ui/ShopSheet';
 import { TopBar } from './ui/TopBar';
 import { gameStore, useGameSnapshot } from './game/store';
@@ -55,6 +66,7 @@ export default function App() {
             </>
           )}
 
+          <HelpSheet open={ui.helpOpen} />
           <Toast text={ui.toast?.text ?? null} toastKey={ui.toast?.key ?? 0} phase={ui.phase} />
           {!battleVisible && <CornerToggles theme={ui.theme} sound={ui.sound} />}
         </div>
@@ -184,6 +196,15 @@ function MenuScreen({
             )}
           </button>
         </div>
+        <button
+          type="button"
+          className="btn h-8 w-full text-[10px] text-dim"
+          data-testid="help-open-menu"
+          onClick={() => gameStore.openHelp()}
+        >
+          <CircleHelp size={12} className="text-cyan" />
+          游戏规则 · 怎么算分 / 怎么归零 / 卡牌说明
+        </button>
         <div className="flex items-center justify-center gap-3 pt-1 text-[9px] text-faint">
           <span className="flex items-center gap-1">
             <Cpu size={10} />

@@ -84,6 +84,7 @@ export interface UiState {
   toast: { key: number; text: string } | null;
   shopOpen: boolean;
   deckOpen: boolean;
+  helpOpen: boolean;
   jokerDetail: number | null;
   scoreFlash: number;
   /** True only while the joker cascade is playing (enables tap-to-skip). */
@@ -129,6 +130,7 @@ function initialUi(): UiState {
     toast: null,
     shopOpen: false,
     deckOpen: false,
+    helpOpen: false,
     jokerDetail: null,
     scoreFlash: 0,
     cascading: false,
@@ -864,6 +866,16 @@ export class GameStore {
     audio.play('buy');
     this.emit();
     this.persist();
+  }
+
+  openHelp(): void {
+    this.ui.helpOpen = true;
+    this.emit();
+  }
+
+  closeHelp(): void {
+    this.ui.helpOpen = false;
+    this.emit();
   }
 
   openDeckPicker(): void {
